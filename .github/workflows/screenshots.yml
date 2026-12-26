@@ -31,14 +31,23 @@ jobs:
         run: python3 tools/build_dtc_asset.py
 
       - name: Render screenshots
-        run: gradle testFullDebugUnitTest --tests "com.example.obdpulse.ui.ScreenshotRenderTest"
+        run: |
+          set +e
+          gradle testFullDebugUnitTest --tests "com.example.obdpulse.ui.ScreenshotRenderTest" --stacktrace > gradle-test.log 2>&1
+          code=$?
+          tail -60 gradle-test.log
+          echo "gradle exit code: $code"
+          exit $code
 
       - name: Commit screenshots
+        if: always()
         run: |
           mkdir -p docs/screenshots
-          cp screenshots/*.png docs/screenshots/
+          cp screenshots/*.png docs/screenshots/ 2>/dev/null || echo "no screenshots" > docs/ci-test-log.txt
+          cp gradle-test.log docs/ci-test-log.txt 2>/dev/null || true
+          head -c 400000 docs/ci-test-log.txt > docs/ci-test-log.tmp && mv docs/ci-test-log.tmp docs/ci-test-log.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/screenshots
+          git add docs
           git commit -m "Add rendered app screenshots" || echo "no changes"
           git push

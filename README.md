@@ -1,7 +1,6 @@
 # OBD Pulse
 
-Offline-first OBD-II app for Android. It reads live data from a car through an
-ELM327 Bluetooth Low Energy (BLE) adapter. It also reads and clears fault
+Offline-first OBD-II app for Android. It reads live data from a car through an Bluetooth Low Energy (BLE) adapter. It also reads and clears fault
 codes, keeps a service (maintenance) tracker and records trips. The app needs
 no account and no internet connection.
 

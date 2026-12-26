@@ -574,13 +574,52 @@ private fun StudioConnectPanel(
     StudioPanel(modifier = Modifier.width(440.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("Adapter", color = StudioText, fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-            Text("", modifier = Modifier.width(0.dp))
+            IconAction(
+                icon = AppIcon.HUD,
+                label = "Scan BLE",
+                tint = StudioBlue,
+                background = Color(0x22FFFFFF),
+                size = 36.dp,
+                iconSize = 17.dp,
+                onClick = onScanBle
+            )
+            Spacer(Modifier.width(6.dp))
+            IconAction(
+                icon = AppIcon.SCAN,
+                label = "Refresh paired devices",
+                tint = StudioBlue,
+                background = Color(0x22FFFFFF),
+                size = 36.dp,
+                iconSize = 17.dp,
+                onClick = onRefreshDevices
+            )
         }
-        Text(
-            "No paired devices",
-            color = StudioMuted,
-            fontSize = 11.sp,
-            modifier = Modifier.padding(top = 6.dp)
-        )
+        val devices = state.pairedDevices + state.bleDevices
+        if (devices.isEmpty()) {
+            Text(
+                "No paired devices",
+                color = StudioMuted,
+                fontSize = 11.sp,
+                modifier = Modifier.padding(top = 6.dp)
+            )
+        }
+        devices.forEach { device ->
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 2.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(Color(0x22FFFFFF))
+                    .clickable { onConnectDevice(device) }
+                    .padding(horizontal = 10.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(device.name, color = StudioText, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                    Text(device.address, color = StudioMuted, fontSize = 9.sp)
+                }
+                AppIconView(icon = AppIcon.PLAY, tint = StudioBlue, modifier = Modifier.size(16.dp))
+            }
+        }
     }
 }

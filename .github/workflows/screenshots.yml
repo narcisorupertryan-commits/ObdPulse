@@ -1,0 +1,94 @@
+name: Update adapter text and render screenshots
+
+on:
+  push:
+    paths:
+      - .github/workflows/screenshots.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+
+      - name: Remove ELM327 text from README and UI strings
+        run: |
+          python3 - <<'EOF'
+          from pathlib import Path
+
+          def patch(path, pairs):
+              p = Path(path)
+              s = p.read_text(encoding="utf-8")
+              for old, new in pairs:
+                  if old not in s:
+                      raise SystemExit(f"missing in {path}: {old!r}")
+                  s = s.replace(old, new)
+              p.write_text(s, encoding="utf-8")
+
+          patch("README.md", [
+              ("through an Bluetooth Low Energy (BLE) adapter.", "through a Bluetooth Low Energy (BLE) adapter."),
+              ("ELM327 Bluetooth Low Energy adapter", "Bluetooth Low Energy OBD-II adapter"),
+              ("Classic Bluetooth (SPP) ELM327 adapters", "Classic Bluetooth (SPP) adapters"),
+              ("ELM327 adapter supports", "adapter supports"),
+              ("Plug the ELM327 BLE adapter", "Plug the BLE adapter"),
+              ("a physical ELM327 adapter", "a physical OBD-II adapter"),
+          ])
+          patch("app/src/main/java/com/example/obdpulse/obd/ObdModels.kt", [
+              ("Select a paired ELM327 adapter", "Select a paired OBD adapter"),
+          ])
+          patch("app/src/main/java/com/example/obdpulse/ui/ObdViewModel.kt", [
+              ("Mock ELM327 (demo)", "Mock OBD adapter (demo)"),
+              ("Mock ELM327 v1.5", "Mock OBD adapter v1.5"),
+          ])
+          patch("app/src/test/java/com/example/obdpulse/ui/ScreenshotRenderTest.kt", [
+              ("Connected · ELM327 v1.5", "Connected · OBD adapter v1.5"),
+          ])
+
+          for f in [
+              "README.md",
+              "app/src/main/java/com/example/obdpulse/obd/ObdModels.kt",
+              "app/src/main/java/com/example/obdpulse/ui/ObdViewModel.kt",
+              "app/src/test/java/com/example/obdpulse/ui/ScreenshotRenderTest.kt",
+          ]:
+              if "ELM327" in Path(f).read_text(encoding="utf-8"):
+                  raise SystemExit(f"ELM327 still in {f}")
+          print("text updated")
+          EOF
+
+      - name: Build offline fault-code asset
+        run: python3 tools/build_dtc_asset.py
+
+      - name: Render screenshots
+        run: |
+          set +e
+          gradle testFullDebugUnitTest --tests "com.example.obdpulse.ui.ScreenshotRenderTest" --stacktrace > gradle-test.log 2>&1
+          code=$?
+          tail -60 gradle-test.log
+          echo "gradle exit code: $code"
+          exit $code
+
+      - name: Commit text and screenshots
+        run: |
+          mkdir -p docs/screenshots
+          cp screenshots/*.png docs/screenshots/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md app/src docs/screenshots
+          git commit -m "Remove ELM327 text from README and app UI, refresh screenshots"
+          git push

@@ -14,6 +14,21 @@ Current version: **2.10.0** (versionCode 14).
 - The APK is signed (certificate CN=OBD Pulse) and is the `full` build only.
   A separate mock demo app is not part of this release.
 
+## Screenshots
+
+These pictures are rendered from the app UI with sample data. They are not
+readings from a real car.
+
+| | | | |
+|---|---|---|---|
+| <img src="docs/screenshots/key_switch.png" width="180" alt="Key switch" /> | <img src="docs/screenshots/overview.png" width="180" alt="Overview" /> | <img src="docs/screenshots/diagnostics.png" width="180" alt="Diagnostics" /> | <img src="docs/screenshots/service.png" width="180" alt="Service" /> |
+| Key switch | Overview | Diagnostics | Service |
+| <img src="docs/screenshots/tools.png" width="180" alt="Tools" /> | <img src="docs/screenshots/trips.png" width="180" alt="Trips" /> | <img src="docs/screenshots/settings.png" width="180" alt="Settings" /> | <img src="docs/screenshots/hud.png" width="180" alt="HUD" /> |
+| Tools | Trips | Settings | HUD |
+
+More pictures are in [docs/screenshots](docs/screenshots): landscape views and
+the start button animation.
+
 ## Features and functions
 
 - **Key switch (start screen)**: one drawn start button. Tap it to open the
@@ -98,6 +113,13 @@ The release APK is written to
 
 The GitHub workflow `.github/workflows/android.yml` builds the debug APK on
 each push to `main`.
+
+To render the pictures in `docs/screenshots`, run:
+
+```bash
+./gradlew testFullDebugUnitTest --tests "com.example.obdpulse.ui.ScreenshotRenderTest"
+# output goes to screenshots/
+```
 
 ## Not verified
 

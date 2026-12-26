@@ -76,12 +76,16 @@ jobs:
 
       - name: Render screenshots
         run: |
-          set +e
-          gradle testFullDebugUnitTest --tests "com.example.obdpulse.ui.ScreenshotRenderTest" --stacktrace > gradle-test.log 2>&1
-          code=$?
-          tail -60 gradle-test.log
-          echo "gradle exit code: $code"
-          exit $code
+          for attempt in 1 2; do
+            echo "attempt $attempt"
+            if gradle testFullDebugUnitTest --tests "com.example.obdpulse.ui.ScreenshotRenderTest" --stacktrace > gradle-test.log 2>&1; then
+              tail -20 gradle-test.log
+              exit 0
+            fi
+            tail -60 gradle-test.log
+          done
+          echo "render failed twice"
+          exit 1
 
       - name: Commit text and screenshots
         run: |

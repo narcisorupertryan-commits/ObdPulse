@@ -140,7 +140,7 @@ data class DtcHistoryEntry(
 
 data class ObdUiState(
     val connectionState: ConnectionState = ConnectionState.DISCONNECTED,
-    val statusMessage: String = "Select a paired ELM327 adapter",
+    val statusMessage: String = "Select a paired OBD adapter",
     val selectedDevice: PairedDevice? = null,
     val pairedDevices: List<PairedDevice> = emptyList(),
     val bleDevices: List<PairedDevice> = emptyList(),

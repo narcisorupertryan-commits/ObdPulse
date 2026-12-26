@@ -1,6 +1,6 @@
 # OBD Pulse
 
-Offline-first OBD-II app for Android. It reads live data from a car through an Bluetooth Low Energy (BLE) adapter. It also reads and clears fault
+Offline-first OBD-II app for Android. It reads live data from a car through a Bluetooth Low Energy (BLE) adapter. It also reads and clears fault
 codes, keeps a service (maintenance) tracker and records trips. The app needs
 no account and no internet connection.
 
@@ -61,20 +61,20 @@ the start button animation.
 
 - **Phone**: Android 8.0 (API 26) or newer with Bluetooth Low Energy. The app
   uses BLE only.
-- **Adapter**: ELM327 Bluetooth Low Energy adapter (BLE 4.0) with a write and
+- **Adapter**: Bluetooth Low Energy OBD-II adapter (BLE 4.0) with a write and
   a notify characteristic. Known types: FFE0/FFE1, FFF0/FFF1, 18F0/2AF0 and
   Nordic UART.
-  - Classic Bluetooth (SPP) ELM327 adapters are **not** supported.
+  - Classic Bluetooth (SPP) adapters are **not** supported.
   - Use a good quality adapter. Some cheap clones do not answer all commands.
 - **Car**: a car with a standard 16-pin OBD-II port (usually under the
   dashboard on the driver side). The car must use an OBD-II protocol that the
-  ELM327 adapter supports (CAN or older).
+  adapter supports (CAN or older).
 - Some cars do not report every value (for example transmission temperature).
   Then the app shows `--`.
 
 ## Short instructions
 
-1. Plug the ELM327 BLE adapter into the car OBD-II port.
+1. Plug the BLE adapter into the car OBD-II port.
 2. Turn the ignition to ON (engine running is fine).
 3. Install `OBD-Pulse-v2.10.0.apk` on the phone (allow install from this
    source when Android asks).
@@ -123,7 +123,7 @@ To render the pictures in `docs/screenshots`, run:
 ## Not verified
 
 The build, the unit tests and the dialogs were checked in an Android emulator
-with the Android 35 system image. A real car, a physical ELM327 adapter and
+with the Android 35 system image. A real car, a physical OBD-II adapter and
 live readings were not tested here.
 
 ## Credits

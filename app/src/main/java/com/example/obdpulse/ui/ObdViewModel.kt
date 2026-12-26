@@ -254,7 +254,7 @@ class ObdViewModel(application: Application) : AndroidViewModel(application) {
         }.getOrDefault(emptyList())
 
         val devices = if (_uiState.value.mockMode) {
-            listOf(PairedDevice("Mock ELM327 (demo)", "MOCK", isBle = false)) + bonded
+            listOf(PairedDevice("Mock OBD adapter (demo)", "MOCK", isBle = false)) + bonded
         } else {
             bonded
         }
@@ -407,7 +407,7 @@ class ObdViewModel(application: Application) : AndroidViewModel(application) {
             stopRecordingInternal()
             if (_uiState.value.mockMode && device.address == "MOCK") {
                 mockStartMs = System.currentTimeMillis()
-                onConnected(device, AdapterInfo("Mock ELM327 v1.5", "CAN 11-bit 500k", false))
+                onConnected(device, AdapterInfo("Mock OBD adapter v1.5", "CAN 11-bit 500k", false))
                 return@launch
             }
             val result = client.connect(device.address, device.isBle)
@@ -1452,7 +1452,7 @@ class ObdViewModel(application: Application) : AndroidViewModel(application) {
         const val BATTERY_TEST_MS = 5_000L
         const val KEY_FUEL_PRICE = "fuel_price_per_liter"
         const val KEY_CURRENCY = "currency_symbol"
-        val MOCK_DEVICE = PairedDevice("Mock ELM327 (demo)", "MOCK", isBle = false)
+        val MOCK_DEVICE = PairedDevice("Mock OBD adapter (demo)", "MOCK", isBle = false)
         const val MOCK_ODOMETER_KM = 84213.5
         const val KEY_ODOMETER = "odometer_km"
         const val KEY_ODOMETER_MANUAL = "odometer_manual"

@@ -44,7 +44,7 @@ class ScreenshotRenderTest {
         val day = 86_400_000L
         return ObdUiState(
         connectionState = ConnectionState.CONNECTED,
-        statusMessage = "Connected · ELM327 v1.5",
+        statusMessage = "Connected · OBD adapter v1.5",
         telemetry = ObdTelemetry(
             rpm = 1840,
             speedKmh = 54,

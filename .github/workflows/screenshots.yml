@@ -1,0 +1,44 @@
+name: Render app screenshots
+
+on:
+  push:
+    paths:
+      - .github/workflows/screenshots.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+
+      - name: Build offline fault-code asset
+        run: python3 tools/build_dtc_asset.py
+
+      - name: Render screenshots
+        run: gradle testFullDebugUnitTest --tests "com.example.obdpulse.ui.ScreenshotRenderTest"
+
+      - name: Commit screenshots
+        run: |
+          mkdir -p docs/screenshots
+          cp screenshots/*.png docs/screenshots/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots
+          git commit -m "Add rendered app screenshots" || echo "no changes"
+          git push
